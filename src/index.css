@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Print Stylesheet Integration */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm 15mm 15mm;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Hide interactive, scrolling and utility UI features */
+  .print\:hidden,
+  button,
+  [role="tablist"],
+  #scroll-to-top,
+  .sticky,
+  header .flex.flex-wrap.gap-2.mt-4, /* direct action links in header if any */
+  form button,
+  input[type="range"] {
+    display: none !important;
+  }
+
+  /* Style form controls as static readable text instead of interactive fields */
+  select {
+    border: none !important;
+    background: transparent !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    padding: 0 !important;
+    font-size: 10.5pt !important;
+    text-decoration: underline;
+  }
+
+  input[type="number"],
+  input[type="text"] {
+    border: none !important;
+    background: transparent !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    padding: 0 !important;
+    width: auto !important;
+    font-size: 10.5pt !important;
+  }
+
+  /* Force exact color reproduction for headers and highlights if printed in color */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Avoid splitting section headers and critical tables across page breaks */
+  section, 
+  article, 
+  .border, 
+  tr {
+    page-break-inside: avoid !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+    color: #0f172a !important;
+    margin-top: 15px !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Tighten spacing for paper print format to prevent excessive blank areas */
+  .py-20, .py-16, .py-12, .py-8 {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .my-12, .my-8, .my-6 {
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .gap-8, .gap-6, .gap-4 {
+    gap: 8px !important;
+  }
+
+  /* Adjust shadow elements and slate/amber accents for elegant monochrome rendering */
+  .bg-white, .bg-slate-50, .bg-slate-100 {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  .border-l-amber-500, .border-l-emerald-500, .border-l-rose-500 {
+    border-left-width: 4px !important;
+    border-left-color: #000000 !important;
+  }
+
+  .text-amber-600, .text-emerald-600, .text-rose-600 {
+    color: #000000 !important;
+    font-weight: bold !important;
+  }
+
+  .accordion-content {
+    display: block !important;
+    height: auto !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+  }
+}
+
+/* Equivalent rules applied during client-side PDF generation when .is-printing is active */
+body.is-printing {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  font-size: 10.5pt !important;
+  line-height: 1.45 !important;
+}
+
+.is-printing .print\:hidden,
+.is-printing button,
+.is-printing [role="tablist"],
+.is-printing #scroll-to-top,
+.is-printing .sticky,
+.is-printing header .flex.flex-wrap.gap-2.mt-4,
+.is-printing form button,
+.is-printing input[type="range"] {
+  display: none !important;
+}
+
+.is-printing select {
+  border: none !important;
+  background: transparent !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  padding: 0 !important;
+  font-size: 10.5pt !important;
+  text-decoration: underline;
+}
+
+.is-printing input[type="number"],
+.is-printing input[type="text"] {
+  border: none !important;
+  background: transparent !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  padding: 0 !important;
+  width: auto !important;
+  font-size: 10.5pt !important;
+}
+
+.is-printing * {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.is-printing section, 
+.is-printing article, 
+.is-printing .border, 
+.is-printing tr {
+  page-break-inside: avoid !important;
+}
+
+.is-printing h1, 
+.is-printing h2, 
+.is-printing h3, 
+.is-printing h4, 
+.is-printing h5, 
+.is-printing h6 {
+  page-break-after: avoid !important;
+  page-break-inside: avoid !important;
+  color: #0f172a !important;
+  margin-top: 15px !important;
+  margin-bottom: 8px !important;
+}
+
+.is-printing .py-20, 
+.is-printing .py-16, 
+.is-printing .py-12, 
+.is-printing .py-8 {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+.is-printing .my-12, 
+.is-printing .my-8, 
+.is-printing .my-6 {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.is-printing .gap-8, 
+.is-printing .gap-6, 
+.is-printing .gap-4 {
+  gap: 8px !important;
+}
+
+.is-printing .bg-white, 
+.is-printing .bg-slate-50, 
+.is-printing .bg-slate-100 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+.is-printing .border-l-amber-500, 
+.is-printing .border-l-emerald-500, 
+.is-printing .border-l-rose-500 {
+  border-left-width: 4px !important;
+  border-left-color: #000000 !important;
+}
+
+.is-printing .text-amber-600, 
+.is-printing .text-emerald-600, 
+.is-printing .text-rose-600 {
+  color: #000000 !important;
+  font-weight: bold !important;
+}
+
+.is-printing .accordion-content {
+  display: block !important;
+  height: auto !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+}
+
