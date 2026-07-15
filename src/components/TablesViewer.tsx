@@ -5,11 +5,13 @@
 
 import React, { useState } from "react";
 import { useApp } from "../context/AppContext";
-import { Search, AlertCircle, Info, DollarSign, Award, Users, TrendingUp } from "lucide-react";
+import { Search, AlertCircle, Info, DollarSign, Award, Users, TrendingUp, Grid, List } from "lucide-react";
+import FilmRolesExplanation from "./FilmRolesExplanation";
 
 export default function TablesViewer() {
   const { filmRoles, investorLvl1, teamSalesLvl2, specialInvestorLvl3 } = useApp();
   const [searchQuery, setSearchQuery] = useState("");
+  const [filmViewMode, setFilmViewMode] = useState<"cards" | "table">("cards");
 
   // Filtering helper
   const matchesSearch = (text: string) =>
@@ -54,50 +56,84 @@ export default function TablesViewer() {
 
         {/* ----------------- 3. फ़िल्म कार्य एवं ऑनलाइन प्रोडक्ट फ़ीस ----------------- */}
         <div id="section-film-fees" className="mb-14 scroll-mt-6">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="flex items-center justify-center w-7 h-7 rounded bg-amber-500 text-slate-950 font-bold font-mono text-xs">
-              3
-            </span>
-            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
-              फिल्म कार्य एवं ऑनलाइन प्रोडक्ट फीस (Film Work & Online Product Fees)
-            </h3>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-2">
+              <span className="flex items-center justify-center w-7 h-7 rounded bg-amber-500 text-slate-950 font-bold font-mono text-xs">
+                3
+              </span>
+              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
+                फिल्म कार्य एवं ऑनलाइन प्रोडक्ट फीस (Film Work & Online Product Fees)
+              </h3>
+            </div>
+
+            {/* View Mode Switcher */}
+            <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setFilmViewMode("cards")}
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                  filmViewMode === "cards"
+                    ? "bg-white text-slate-900 shadow-sm"
+                    : "text-slate-500 hover:text-slate-800"
+                }`}
+              >
+                <Grid className="w-3.5 h-3.5 text-blue-500" />
+                <span>पृथक अनुभाग दृश्य (Cards)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setFilmViewMode("table")}
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                  filmViewMode === "table"
+                    ? "bg-white text-slate-900 shadow-sm"
+                    : "text-slate-500 hover:text-slate-800"
+                }`}
+              >
+                <List className="w-3.5 h-3.5 text-amber-500" />
+                <span>सारणी दृश्य (Table View)</span>
+              </button>
+            </div>
           </div>
           
-          <p className="text-slate-600 text-xs mb-4 leading-relaxed">
-            प्रत्येक प्रतिभागी अपनी रुचि के अनुसार निर्धारित फ़ीस का भुगतान करके ऑनलाइन प्रोडक्ट/प्रशिक्षण ले सकता है। यह शुल्क विशिष्ट कलात्मक भूमिकाओं और विधाओं से संबंधित है।
+          <p className="text-slate-600 text-xs mb-6 leading-relaxed">
+            प्रत्येक प्रतिभागी अपनी रुचि के अनुसार निर्धारित फ़ीस का भुगतान करके ऑनलाइन प्रोडक्ट/प्रशिक्षण ले सकता है। यह शुल्क विशिष्ट कलात्मक भूमिकाओं और विधाओं से संबंधित है। नीचे प्रत्येक उत्पाद का अपना पृथक अनुभाग है जिसमें आप थंबनेल बदल सकते हैं एवं प्रमाणपत्र रसीद डाउनलोड कर सकते हैं।
           </p>
 
-          <div className="overflow-x-auto rounded border border-slate-200 shadow-sm">
-            <table className="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="bg-slate-100 border-b border-slate-200 text-slate-800 font-bold">
-                  <th className="py-2.5 px-3 border-r border-slate-200">कार्य/भूमिका (Role / Designation)</th>
-                  <th className="py-2.5 px-3 text-right border-r border-slate-200">ऑनलाइन प्रोडक्ट फीस (Online Product Fee)</th>
-                  <th className="py-2.5 px-3 text-center">पॉइंट्स स्कोप [पुष्टि आवश्यक]</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filmRoles.filter(f => matchesSearch(f.role)).map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50 transition-colors">
-                    <td className="py-2 px-3 font-semibold text-slate-900 border-r border-slate-200">{item.role}</td>
-                    <td className="py-2 px-3 text-right font-mono text-slate-800 font-bold border-r border-slate-200">
-                      ₹{item.fee.toLocaleString("en-IN")}
-                    </td>
-                    <td className="py-2 px-3 text-center text-slate-500">
-                      अंक प्रणाली लागू (संबंधित कोर्सेज पर आधारित)
-                    </td>
+          {filmViewMode === "cards" ? (
+            <FilmRolesExplanation />
+          ) : (
+            <div className="overflow-x-auto rounded border border-slate-200 shadow-sm">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="bg-slate-100 border-b border-slate-200 text-slate-800 font-bold">
+                    <th className="py-2.5 px-3 border-r border-slate-200">कार्य/भूमिका (Role / Designation)</th>
+                    <th className="py-2.5 px-3 text-right border-r border-slate-200">ऑनलाइन प्रोडक्ट फीस (Online Product Fee)</th>
+                    <th className="py-2.5 px-3 text-center">पॉइंट्स स्कोप [पुष्टि आवश्यक]</th>
                   </tr>
-                ))}
-                {filmRoles.filter(f => matchesSearch(f.role)).length === 0 && (
-                  <tr>
-                    <td colSpan={3} className="py-6 text-center text-slate-400">
-                      कोई परिणाम नहीं मिला।
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filmRoles.filter(f => matchesSearch(f.role)).map((item) => (
+                    <tr key={item.id} className="hover:bg-slate-50 transition-colors">
+                      <td className="py-2 px-3 font-semibold text-slate-900 border-r border-slate-200">{item.role}</td>
+                      <td className="py-2 px-3 text-right font-mono text-slate-800 font-bold border-r border-slate-200">
+                        ₹{item.fee.toLocaleString("en-IN")}
+                      </td>
+                      <td className="py-2 px-3 text-center text-slate-500">
+                        अंक प्रणाली लागू (संबंधित कोर्सेज पर आधारित)
+                      </td>
+                    </tr>
+                  ))}
+                  {filmRoles.filter(f => matchesSearch(f.role)).length === 0 && (
+                    <tr>
+                      <td colSpan={3} className="py-6 text-center text-slate-400">
+                        कोई परिणाम नहीं मिला।
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
 
           <div className="mt-4 p-4 rounded bg-amber-50 border border-amber-200/50 text-xs text-amber-900 flex items-start gap-2.5 border-l-2 border-l-amber-500">
             <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
